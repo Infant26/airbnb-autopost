@@ -1,0 +1,6 @@
+Guest reel for The Coastal Calm (7 Dec 2026), user's brief "1. Sand to House particle morph".
+Tech: Three.js 0.160 ES modules, 64k THREE.Points with a custom shader blending sand -> house -> text -> price -> burst targets, UnrealBloomPass glow. Text and price sampled from canvas text (no network font fetch); the house is sampled from the real facade photo (outside.jpg), coloured by its pixels.
+Facts: Rock Beach 1 min walk; ₹3,499 = Garden Floor standard rate (site, checked 16 Nov); rooftop terrace comes with the upper floors (Garden Floor has no terrace), said on screen and in VO.
+End: real rooftop night photo (media/site/Terrace.jpg); no terrace video exists, so it's a slow push-in.
+Hook: "Most of you lose your first Pondy morning just getting to the sand." hookscore 84.2 (loss hook).
+Voice: Kokoro bm_george 1.08 (last used 12 Nov). Music: MusicGen chillhop Rhodes 84 bpm.

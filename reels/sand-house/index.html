@@ -1,0 +1,246 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"><title>Sand to house</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a14; font-family: Inter; }
+      #ph { position: absolute; inset: 0; overflow: hidden; }
+      #ph img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+      #ph .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,6,16,0.7) 0%, rgba(6,6,16,0.2) 26%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 60%, rgba(8,5,2,0.65) 100%); }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .grp { position: absolute; inset: 0; opacity: 0; }
+      .big { position: absolute; left: 50px; right: 50px; text-align: center; line-height: 1.02; }
+      .serif { font-family: 'EB Garamond'; font-weight: 500; }
+      .it { font-style: italic; }
+      .cream { color: #fff3dc; text-shadow: 0 4px 30px rgba(0,0,0,0.7); }
+      .gold { color: #ffcf7a; text-shadow: 0 0 24px rgba(255, 170, 60, 0.55), 0 4px 30px rgba(0,0,0,0.6); }
+      .sans { font-weight: 900; letter-spacing: -2px; }
+      .tag { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px 14px; border-radius: 999px; font-weight: 700; font-size: 36px; color: #fff3dc;
+             background: rgba(20, 16, 30, 0.55); border: 2px solid rgba(255, 207, 122, 0.55); box-shadow: 0 0 30px rgba(255, 170, 60, 0.25); white-space: nowrap; }
+      .tag b { color: #ffcf7a; font-weight: 900; }
+      .pill { display: inline-flex; align-items: center; gap: 16px; font-weight: 800; font-size: 46px; padding: 20px 38px 16px; border-radius: 999px; white-space: nowrap; }
+      #flash { position: absolute; inset: 0; background: #fff1d6; opacity: 0; }
+      #grain { position: absolute; inset: -100px; opacity: 0.05; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+      #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
+      #fontwarm { position: absolute; left: -2000px; top: 0; opacity: 0.01; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.4"
+         data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="ph"><img id="terrace" src="assets/img/terrace-night.jpg" alt="The rooftop terrace at night"><div class="shade"></div></div>
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="vig"></div>
+      <img id="facade" src="assets/img/outside.jpg" alt="" style="position:absolute;width:1px;height:1px;opacity:0.01">
+      <div id="fontwarm"><span style="font-family: 'EB Garamond'; font-weight: 600">The Coastal Calm</span><span style="font-family: Inter; font-weight: 900; font-style: italic">₹3,499 night</span></div>
+
+      <!-- A. Hook -->
+      <div id="gA" class="grp" style="opacity: 1">
+        <div id="a-1" class="big serif it cream" style="top: 300px; font-size: 76px">Most of you lose your<br>first Pondy morning</div>
+        <div id="a-2" class="big sans gold" style="top: 500px; font-size: 104px; opacity: 0">GETTING TO<br>THE SAND.</div>
+      </div>
+      <div id="gB" class="grp"><div id="b-1" class="big serif it cream" style="top: 300px; font-size: 92px">So we brought<br>the sand home.</div></div>
+      <div id="gC" class="grp">
+        <div id="c-1" style="position: absolute; left: 0; right: 0; top: 300px; text-align: center"><span class="tag">White Town · <b>1 min</b> to Rock Beach</span></div>
+      </div>
+      <div id="gP" class="grp">
+        <div id="p-1" class="big serif it cream" style="top: 470px; font-size: 64px">Floors from</div>
+        <div id="p-2" class="big cream" style="top: 1330px; font-size: 32px; font-weight: 700; letter-spacing: 4px; opacity: 0.75">STANDARD RATE · GARDEN FLOOR</div>
+      </div>
+      <div id="gT" class="grp">
+        <div id="t-1" class="big serif cream" style="top: 280px; font-size: 92px; font-weight: 600">The rooftop.</div>
+        <div id="t-2" class="big serif it gold" style="top: 386px; font-size: 58px; opacity: 0">with our upper floors</div>
+      </div>
+      <div id="gE" class="grp">
+        <div id="e-3" style="position: absolute; left: 0; right: 0; top: 1290px; text-align: center; opacity: 0">
+          <span class="pill" style="background: linear-gradient(180deg, #ffd88a, #e9a446); color: #1d1206; box-shadow: 0 0 40px rgba(255, 180, 80, 0.45)">Book direct · link in bio</span></div>
+        <div id="e-4" style="position: absolute; left: 0; right: 0; top: 1408px; text-align: center; opacity: 0">
+          <span class="pill" style="background: rgba(20, 16, 30, 0.8); color: #fff3dc; border: 2px solid rgba(255, 243, 220, 0.45); font-size: 40px">thecoastalcalm.com · +91 88704 67560</span></div>
+      </div>
+
+      <div id="flash"></div>
+      <div id="grain"></div>
+
+      <audio id="vo0" class="clip" data-start="0.15" data-duration="2.62" src="assets/vo/s0.wav" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo1" class="clip" data-start="2.85" data-duration="1.41" src="assets/vo/s1.wav" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo2" class="clip" data-start="4.55" data-duration="1.52" src="assets/vo/s2.wav" data-volume="1" data-track-index="3"></audio>
+      <audio id="vo3" class="clip" data-start="6.5" data-duration="3.49" src="assets/vo/s3.wav" data-volume="1" data-track-index="4"></audio>
+      <audio id="vo4" class="clip" data-start="10.3" data-duration="1.2" src="assets/vo/s4.wav" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo5" class="clip" data-start="12.0" data-duration="3.04" src="assets/vo/s5.wav" data-volume="1" data-track-index="6"></audio>
+      <audio id="vo6" class="clip" data-start="15.55" data-duration="2.64" src="assets/vo/s6.wav" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo7" class="clip" data-start="18.6" data-duration="1.89" src="assets/vo/s7.wav" data-volume="1" data-track-index="8"></audio>
+      <audio id="vo8" class="clip" data-start="20.55" data-duration="2.41" src="assets/vo/s8.wav" data-volume="1" data-track-index="9"></audio>
+      <audio id="bgm" class="clip" data-start="0" data-duration="23.4" src="assets/bgm/track.wav" data-volume="0.25" data-fade-in="0.1" data-fade-out="1.4" data-track-index="10"></audio>
+      <audio id="w0" class="clip" data-start="0" data-duration="1.9" src="assets/sfx/whoosh-cinematic.mp3" data-volume="0.3" data-track-index="11"></audio>
+      <audio id="r0" class="clip" data-start="4.4" data-duration="1.4" src="assets/sfx/riser.mp3" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s0" class="clip" data-start="6.0" data-duration="1.8" src="assets/sfx/sparkle.mp3" data-volume="0.35" data-track-index="13"></audio>
+      <audio id="w1" class="clip" data-start="9.9" data-duration="1.9" src="assets/sfx/whoosh-cinematic.mp3" data-volume="0.3" data-track-index="14"></audio>
+      <audio id="w2" class="clip" data-start="11.7" data-duration="0.57" src="assets/sfx/whoosh-short.mp3" data-volume="0.4" data-track-index="15"></audio>
+      <audio id="i0" class="clip" data-start="15.2" data-duration="2.1" src="assets/sfx/impact-bass-1.mp3" data-volume="0.5" data-track-index="16"></audio>
+      <audio id="c0" class="clip" data-start="15.25" data-duration="1.5" src="assets/sfx/chime.mp3" data-volume="0.35" data-track-index="17"></audio>
+      <audio id="n0" class="clip" data-start="18.7" data-duration="0.7" src="assets/sfx/notification.mp3" data-volume="0.35" data-track-index="18"></audio>
+    </div>
+    <script type="module">
+      import * as THREE from 'three';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+      import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+      let seed = 777; const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const canvas = document.getElementById('gl');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+      const scene = new THREE.Scene();
+      { const c = document.createElement('canvas'); c.width = 16; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512);
+        gr.addColorStop(0, '#05050d'); gr.addColorStop(0.45, '#12102a'); gr.addColorStop(0.62, '#3a2236'); gr.addColorStop(0.7, '#6a3a2c'); gr.addColorStop(0.78, '#1a1018'); gr.addColorStop(1, '#07060b');
+        g.fillStyle = gr; g.fillRect(0, 0, 16, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
+      const camera = new THREE.PerspectiveCamera(38, 1080 / 1920, 0.1, 200);
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(540, 960), 0.6, 0.5, 0.18); composer.addPass(bloom);
+      composer.addPass(new OutputPass());
+
+      const N = 64000;
+      const clamp01 = (p) => Math.min(1, Math.max(0, p));
+      // ---------- sample target shapes ----------
+      function samplePixels(drawFn, w, h, test, weight) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); drawFn(g, w, h);
+        const d = g.getImageData(0, 0, w, h).data; const pts = []; const wts = []; let tot = 0;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (!test(d, i, x, y)) continue; const wt = weight ? weight(d, i, x, y, w) : 1; pts.push(x, y, d[i], d[i + 1], d[i + 2]); tot += wt; wts.push(tot); }
+        return { pts, wts, tot, w, h }; }
+      function pick(S) { const r = rnd() * S.tot; let lo = 0, hi = S.wts.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (S.wts[m] < r) lo = m + 1; else hi = m; } return lo * 5; }
+      let built = false, points, mat;
+      function build() {
+        const facade = document.getElementById('facade');
+        if (!facade.complete || !facade.naturalWidth) return false;
+        // the real house: crop the facade, skip the sky, favour edges
+        const HW = 420, HH = 400;
+        const H = samplePixels((g, w, h) => g.drawImage(facade, 175, 0, 900, 860, 0, 0, w, h), HW, HH,
+          (d, i) => { const r = d[i], gg = d[i + 1], b = d[i + 2]; return !(b > r + 25 && b > 120); },
+          (d, i, x, y, w) => { const j = i + 4, k = i + w * 4; const e = Math.abs(d[i] - (d[j] || 0)) + Math.abs(d[i] - (d[k] || 0)); return 0.25 + Math.min(3, e / 40); });
+        const T = samplePixels((g, w, h) => { g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '600 168px "EB Garamond", serif'; g.fillText('The Coastal', w / 2, 200); g.font = 'italic 600 168px "EB Garamond", serif'; g.fillText('Calm', w / 2, 380); }, 1000, 440, (d, i) => d[i] > 128);
+        const P = samplePixels((g, w, h) => { g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = 'italic 900 250px Inter, sans-serif'; g.fillText('₹3,499', w / 2 - 10, 250); g.font = '700 92px Inter, sans-serif'; g.fillText('/ night', w / 2, 400); }, 1000, 440, (d, i) => d[i] > 128);
+        const aSand = new Float32Array(N * 3), aHouse = new Float32Array(N * 3), aText = new Float32Array(N * 3), aPrice = new Float32Array(N * 3), aBurst = new Float32Array(N * 3), aCol = new Float32Array(N * 3), aRand = new Float32Array(N);
+        for (let n = 0; n < N; n++) {
+          // sand: a dune field, some grains in the air
+          const sx = (rnd() - 0.5) * 16, sz = -8 + rnd() * 12; const air = rnd() < 0.05;
+          const sy = -2.4 + Math.sin(sx * 0.45 + sz * 0.3) * 0.35 + Math.sin(sx * 1.3 - sz * 0.7) * 0.12 + (air ? rnd() * 0.7 : rnd() * 0.04);
+          aSand.set([sx, sy, sz], n * 3);
+          let k = pick(H); const hx = H.pts[k], hy = H.pts[k + 1]; const lum = (H.pts[k + 2] + H.pts[k + 3] + H.pts[k + 4]) / 765;
+          aHouse.set([(hx / HW - 0.5) * 4.6 + (rnd() - 0.5) * 0.012, (0.5 - hy / HH) * 4.4 + 0.35 + (rnd() - 0.5) * 0.012, (lum - 0.5) * 0.35 + (rnd() - 0.5) * 0.05], n * 3);
+          aCol.set([H.pts[k + 2] / 255, H.pts[k + 3] / 255, H.pts[k + 4] / 255], n * 3);
+          k = pick(T); aText.set([(T.pts[k] / 1000 - 0.5) * 3.7 + (rnd() - 0.5) * 0.01, (0.5 - T.pts[k + 1] / 440) * 1.63 + 0.2, (rnd() - 0.5) * 0.08], n * 3);
+          k = pick(P); aPrice.set([(P.pts[k] / 1000 - 0.5) * 3.6 + (rnd() - 0.5) * 0.01, (0.5 - P.pts[k + 1] / 440) * 1.58 + 0.1, (rnd() - 0.5) * 0.08], n * 3);
+          const a = rnd() * 6.283, b = Math.acos(2 * rnd() - 1); aBurst.set([Math.sin(b) * Math.cos(a), Math.sin(b) * Math.sin(a), Math.abs(Math.cos(b)) * 1.6 + 0.4], n * 3);
+          aRand[n] = rnd();
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(aSand, 3));
+        [['aSand', aSand, 3], ['aHouse', aHouse, 3], ['aText', aText, 3], ['aPrice', aPrice, 3], ['aBurst', aBurst, 3], ['aCol', aCol, 3], ['aRand', aRand, 1]].forEach(([n, a, s]) => geo.setAttribute(n, new THREE.BufferAttribute(a, s)));
+        mat = new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          uniforms: { uTime: { value: 0 }, uM1: { value: 0 }, uM2: { value: 0 }, uM3: { value: 0 }, uB: { value: 0 }, uSize: { value: 1 }, uGlow: { value: 1 } },
+          vertexShader: `
+            attribute vec3 aSand; attribute vec3 aHouse; attribute vec3 aText; attribute vec3 aPrice; attribute vec3 aBurst; attribute vec3 aCol; attribute float aRand;
+            uniform float uTime, uM1, uM2, uM3, uB, uSize;
+            varying vec3 vCol; varying float vA;
+            float st(float m) { float x = clamp((m - aRand * 0.4) / 0.6, 0.0, 1.0); return x * x * (3.0 - 2.0 * x); }
+            vec3 rotY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z); }
+            void main() {
+              vec3 sand = aSand;
+              float drift = uTime * (0.35 + aRand * 0.5);
+              sand.x = mod(aSand.x + drift + 8.0, 16.0) - 8.0;
+              sand.y += sin(uTime * 1.7 + aRand * 40.0) * 0.04 + (aSand.y > -1.9 ? sin(uTime * 0.9 + aRand * 20.0) * 0.25 : 0.0);
+              float e1 = st(uM1), e2 = st(uM2), e3 = st(uM3), e4 = st(uB);
+              vec3 p = mix(sand, aHouse, e1);
+              p = mix(p, aText, e2);
+              p = mix(p, aPrice, e3);
+              float sw = sin(3.14159 * e1) * 2.6 + sin(3.14159 * e2) * 1.6 + sin(3.14159 * e3) * 1.6;
+              p = rotY(p, sw * (0.6 + aRand));
+              p.y += sin(3.14159 * e1) * (aRand - 0.3) * 1.6;
+              // a soft shimmer once settled
+              p += vec3(sin(uTime * 2.0 + aRand * 50.0), cos(uTime * 1.6 + aRand * 31.0), 0.0) * 0.006 * (e1 + e2 + e3);
+              p += aBurst * e4 * (6.0 + aRand * 10.0);
+              vec3 sandCol = mix(vec3(1.0, 0.58, 0.22), vec3(1.0, 0.78, 0.45), aRand);
+              vec3 houseCol = mix(aCol, vec3(1.0, 0.74, 0.42), 0.5);
+              vec3 textCol = mix(vec3(1.0, 0.66, 0.3), vec3(1.0, 0.86, 0.6), aRand);
+              vCol = mix(mix(sandCol, houseCol, e1), textCol, max(e2, e3));
+              vA = (1.0 - e4 * 0.85);
+              vec4 mv = modelViewMatrix * vec4(p, 1.0);
+              gl_PointSize = uSize * (0.9 + aRand * 1.6) * (14.0 / -mv.z);
+              gl_Position = projectionMatrix * mv;
+            }`,
+          fragmentShader: `
+            uniform float uGlow; varying vec3 vCol; varying float vA;
+            void main() { vec2 c = gl_PointCoord - 0.5; float d = length(c); if (d > 0.5) discard; float a = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vCol * uGlow * 0.32, a * vA); }`
+        });
+        points = new THREE.Points(geo, mat); points.frustumCulled = false; scene.add(points);
+        built = true; return true;
+      }
+
+      // ---------- State ----------
+      const S = { time: 0, m1: 0, m2: 0, m3: 0, b: 0, cx: 0, cy: -1.2, cz: 7.5, lx: 0, ly: -1.8, lz: -1.5, orb: 0, size: 1.35, glow: 1.1, shift: 0, canvasA: 1 };
+      const tv = new THREE.Vector3();
+      function draw() {
+        if (!built && !build()) return;
+        const t = S.time;
+        mat.uniforms.uTime.value = t; mat.uniforms.uM1.value = S.m1; mat.uniforms.uM2.value = S.m2; mat.uniforms.uM3.value = S.m3; mat.uniforms.uB.value = S.b;
+        mat.uniforms.uSize.value = S.size; mat.uniforms.uGlow.value = S.glow;
+        const r = Math.hypot(S.cx, S.cz); camera.position.set(Math.sin(S.orb) * S.cz + S.cx, S.cy, Math.cos(S.orb) * S.cz);
+        camera.lookAt(tv.set(S.lx, S.ly, S.lz)); camera.setViewOffset(1080, 1920, 0, S.shift, 1080, 1920); camera.updateMatrixWorld();
+        canvas.style.opacity = S.canvasA;
+        composer.render();
+      }
+
+      const st = gsap.timeline({ paused: true });
+      const tl = gsap.timeline({ paused: true });
+      const show = (el, t) => tl.set(el, { opacity: 1 }, t);
+      const slam = (el, t) => tl.fromTo(el, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'expo.out', immediateRender: false }, t);
+      const rise = (el, t) => tl.fromTo(el, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', immediateRender: false }, t);
+      const out = (el, t) => tl.to(el, { opacity: 0, y: -20, duration: 0.25, ease: 'power2.in' }, t - 0.25);
+      const flash = (t, p) => { tl.set('#flash', { opacity: p }, t); tl.to('#flash', { opacity: 0, duration: 0.45, ease: 'power2.out' }, t + 0.01); };
+      const cam = (t, d, o, ease = 'sine.inOut') => st.to(S, Object.assign({ duration: d, ease }, o), t);
+      st.to(S, { time: 23.4, duration: 23.4, ease: 'none' }, 0);
+      tl.fromTo('#grain', { backgroundPosition: '0px 0px' }, { backgroundPosition: '2400px 1700px', duration: 23.4, ease: 'steps(300)' }, 0);
+
+      // A. 0 - 4.4: glowing sand drifting over the dunes
+      cam(0, 4.4, { cy: -0.9, cz: 6.6, ly: -1.9, lz: -2.2 }, 'sine.inOut');
+      rise('#a-1', 0.1); slam('#a-2', 2.85); out('#gA', 4.45);
+      // B. 4.4 - 6.4: the sand lifts and swirls into the real house
+      st.to(S, { m1: 1, duration: 2.2, ease: 'none' }, 4.4);
+      cam(4.4, 2.2, { cy: 0.6, cz: 12.5, ly: 0.35, lz: 0, shift: -60, glow: 2.3, size: 1.3 }, 'power2.inOut');
+      show('#gB', 4.55); rise('#b-1', 4.55); out('#gB', 6.4);
+      // C. 6.4 - 10: the house, turning slowly so you see the depth
+      cam(6.4, 3.6, { orb: 0.34, cz: 11.6 }, 'sine.inOut');
+      show('#gC', 6.6); tl.fromTo('#c-1', { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(2)', immediateRender: false }, 6.6);
+      out('#gC', 10.0);
+      // D. 10 - 11.8: The Coastal Calm
+      st.to(S, { m2: 1, duration: 1.4, ease: 'none' }, 9.9);
+      cam(9.9, 1.6, { orb: 0, cz: 10.8, ly: 0.3, shift: 0, glow: 0.8, size: 0.9 }, 'power2.inOut');
+      // E. 11.8 - 15.2: from ₹3,499 a night
+      st.to(S, { m3: 1, duration: 1.2, ease: 'none' }, 11.7);
+      cam(11.7, 3.5, { cz: 10.2 }, 'sine.inOut');
+      show('#gP', 12.0); rise('#p-1', 12.0); tl.fromTo('#p-2', { opacity: 0 }, { opacity: 0.75, duration: 0.4, immediateRender: false }, 12.6); out('#gP', 15.2);
+      // F. 15.2: the particles burst and the real rooftop shows through
+      st.to(S, { b: 1, duration: 1.4, ease: 'none' }, 15.2);
+      st.to(S, { canvasA: 0, duration: 0.9, ease: 'power2.in' }, 15.45);
+      flash(15.2, 0.5);
+      tl.fromTo('#terrace', { scale: 1.25 }, { scale: 1.02, duration: 8.2, ease: 'power1.out', immediateRender: false }, 15.2);
+      show('#gT', 15.55); rise('#t-1', 15.55); rise('#t-2', 16.5); out('#gT', 18.6);
+      // G. 18.6 - 23.4: book direct
+      show('#gE', 18.6);
+      tl.fromTo('#e-3', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, 18.7);
+      tl.fromTo('#e-4', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, 18.95);
+      tl.fromTo('#e-3', { scale: 1 }, { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, 20.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      window.addEventListener('hf-seek', (e) => { st.totalTime(e.detail.time); draw(); });
+      st.totalTime(0); draw();
+    </script>
+  </body>
+</html>
