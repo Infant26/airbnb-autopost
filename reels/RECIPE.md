@@ -1,6 +1,6 @@
 # Coastal Calm reel recipe
 
-How every reel for @the_coastal_calm gets made. Updated 9 Dec 2026 with everything the user has taught us since October.
+How every reel for @the_coastal_calm gets made. Updated 11 Dec 2026 with everything the user has taught us since October.
 Where this file and an older reel disagree, this file wins.
 
 ## The five rules that matter most
@@ -39,11 +39,24 @@ Liked or approved:
 - **sand-house** (7 Dec): 64k glowing particles, sand to the real facade to the name to the price, bloom, burst to the real terrace.
 - **exploded-floors v2** (10 Dec): rich house model in sunset light, floors lifting apart with label lines to real photos.
 
+- **string-lights** (11 Dec): **the motion benchmark.** The user: "i really like this smooth 3D animations and motion of this reel... follow for future." See "Motion standard" below.
+
 Rejected or weak:
 - **homes-shield** (1 Nov): abstract dome and worry cards, hypothetical hook. Under 100 views, "bland".
 - **homes-partners** (8 Nov): reused the White Town street from an earlier reel.
 - **slow-morning v1** (13 Nov): floating low-poly island, "looks cheap / toy-like".
 - **exploded-floors v1** (7 Dec): plain white studio model, "mid". Fixed with real-house detail (below).
+
+## Motion standard (from string-lights, follow on every reel)
+
+- **One light or object leads the eye, and the camera follows it.** Open on an extreme close-up of one realistic object, chase it, then pull back wide to reveal what it was part of.
+- **The camera never stops and never jerks.** Every move eases in and out (sine, power2 or power3), and a slow drift covers every hold.
+- **Scenes hand over through motion:** surge into a flash, a truck along the wire, a dive into a photo that becomes full-screen. No plain cuts between static frames.
+- **Things wake up one by one,** staggered about 0.2 s, each with a flicker, a small physical kick and its own sound (rising notes).
+- **Real physics:** sway, sag, settle. Realistic materials (glass, filament, brass, plaster), warm lights that fall on a textured wall.
+- **The real photo changes too:** dark to lit, with the light sweeping across it, not a plain zoom.
+- **Music is muffled until the reveal, then drops** on the cut. The last frame returns to the first, so it loops.
+- Copy these principles, never the bulbs, wire or words themselves.
 
 ## What "rich detail" means for the house
 
@@ -71,6 +84,7 @@ When the house appears in 3D, match the real front and rooms:
 | 27 Nov | floor-select | open-world game select | question + command | af_sky | synthwave |
 | 7 Dec | sand-house | glowing particles + bloom | "Most of you lose..." | bm_george | chillhop |
 | 10 Dec | exploded-floors | exploded house model | "4 levels, 1 bathtub" | am_michael | product plucks |
+| 11 Dec | string-lights | bulbs on a wire spell ROOFTOP NIGHTS | "9 PM in Pondy..." (accusing question) | af_heart | French nu-disco, muffled then drop |
 
 Banned openers: "Stop...". "Don't..." has been used twice, so rest it. The "autos" angle (wasting time in autos) has been used, so pick a new stake.
 

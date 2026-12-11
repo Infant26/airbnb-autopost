@@ -1,0 +1,6 @@
+Guest reel for The Coastal Calm (11 Dec 2026), user's brief "4. String lights that spell it out".
+Scene: Three.js modelled Edison bulb (lathe glass, coiled filament, brass/black socket), camera chases the current along a sagging wire past 14 bulbs, 13 wire-frame bulb letters (ROOFTOP NIGHTS) wake one by one on a plaster wall with bougainvillea and terracotta jali, power surge, cut to real terrace going from dark to lit, real photos pegged on the wire, dive into the night photo, lights-out loop.
+Photos: terrace3 (dusk), terrace5 (sunset), Terrace.jpg (night, AI-edited, user knows). terrace3/terrace4 show sea on the horizon uncropped: cropped out (no-sea-view rule). dusk-off.jpg is a darkened copy of the dusk photo.
+Facts: terrace shared by 1st+2nd floors, private to a group booking both (up to 8); Garden Floor has no access.
+Hook: "9 PM in Pondy, and you're already back in your hotel room?" hookscore 84.4.
+Voice: Kokoro af_heart 1.1. Music: MusicGen French nu-disco, low-passed until the 7.0 s drop. Bulb plucks: synthesised rising pentatonic (assets/sfx/bulbs.wav).

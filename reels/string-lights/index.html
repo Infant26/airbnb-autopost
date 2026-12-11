@@ -1,0 +1,297 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"><title>String lights</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; background: #050508; font-family: Montserrat; }
+      .ph { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+      .ph img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .ph .in { position: absolute; inset: 0; }
+      .glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,190,0.95) 0%, rgba(255,180,80,0.5) 18%, rgba(255,140,40,0.16) 45%, rgba(255,120,20,0) 70%); mix-blend-mode: screen; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,6,16,0.62) 0%, rgba(4,6,16,0.25) 24%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 56%, rgba(8,4,0,0.75) 100%); }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .grp { position: absolute; inset: 0; opacity: 0; }
+      .t { position: absolute; left: 60px; right: 60px; text-align: center; line-height: 1.04; color: #fff4df; text-shadow: 0 4px 30px rgba(0,0,0,0.75), 0 2px 6px rgba(0,0,0,0.6); }
+      .b { font-weight: 900; letter-spacing: -2px; }
+      .s { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; }
+      .amber { color: #ffc56b; }
+      .chip { position: absolute; left: 90px; width: 720px; padding: 26px 34px; border-radius: 26px; background: rgba(10,8,14,0.72); border: 2px solid rgba(255,197,107,0.55); color: #fff4df; opacity: 0; }
+      .chip .k { font-weight: 800; font-size: 38px; letter-spacing: -0.5px; }
+      .chip .v { font-weight: 600; font-size: 31px; color: #ffc56b; margin-top: 6px; }
+      .pill { display: inline-block; font-weight: 800; font-size: 46px; padding: 22px 44px; border-radius: 999px; white-space: nowrap; }
+      #flash { position: absolute; inset: 0; background: #fff0cf; opacity: 0; }
+      #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.4" data-width="1080" data-height="1920">
+      <!-- the real terrace, lights off then on -->
+      <div id="pDusk" class="ph"><div class="in" id="duskIn">
+        <img src="assets/img/dusk-off.jpg" alt="The rooftop terrace before the lights come on">
+        <img id="duskOn" src="assets/img/dusk.jpg" alt="The rooftop terrace under string lights">
+        <div id="dg"></div></div><div class="shade"></div></div>
+      <div id="pNight" class="ph"><div class="in" id="nightIn"><img id="imNight" src="assets/img/night.jpg" alt="The rooftop terrace at night"><div id="ng"></div></div><div class="shade"></div></div>
+      <img id="imSunset" src="assets/img/sunset.jpg" alt="" style="position:absolute;left:-1200px;width:1080px;height:1920px">
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="vig"></div>
+
+      <div id="gA" class="grp" style="opacity:1">
+        <div id="a1" class="t b" style="top:268px;font-size:112px;left:0;right:0;white-space:nowrap">9 PM in Pondy.</div>
+        <div id="a2" class="t s amber" style="top:420px;font-size:66px;opacity:0">Already back in<br>your hotel room?</div>
+      </div>
+      <div id="gB" class="grp"><div id="b1" class="t s" style="top:1250px;font-size:64px;opacity:0">Meanwhile, up on our roof…</div></div>
+      <div id="gC" class="grp"><div id="c1" class="t b" style="top:268px;font-size:112px;left:0;right:0;white-space:nowrap">OUR ROOFTOP.</div><div id="c2" class="t s amber" style="top:410px;font-size:62px;opacity:0">White Town, Pondicherry</div></div>
+      <div id="gD" class="grp"><div id="d1" class="t b" style="top:232px;font-size:84px">Come up for<br>the sunset.</div></div>
+      <div id="gD2" class="grp"><div id="d2" class="t b amber" style="top:232px;font-size:84px">Stay for<br>the lights.</div></div>
+      <div id="gF" class="grp">
+        <div id="f1" class="t b" style="top:262px;font-size:78px">Want this terrace?</div>
+        <div id="k1" class="chip" style="top:1010px"><div class="k">Verandah Floor or Horizon Suite</div><div class="v">Shared terrace, up to 4 guests</div></div>
+        <div id="k2" class="chip" style="top:1190px;background:rgba(255,184,84,0.95);border-color:#fff0cf;color:#1c0f02"><div class="k">Book both floors</div><div class="v" style="color:#5a2d00">Terrace all to yourselves, up to 8</div></div>
+      </div>
+      <div id="gE" class="grp">
+        <div id="e1" style="position:absolute;left:0;right:0;top:1130px;text-align:center;opacity:0"><span class="pill" style="background:linear-gradient(180deg,#ffd68c,#f0a23c);color:#241302">Book direct · link in bio</span></div>
+        <div id="e2" style="position:absolute;left:0;right:0;top:1262px;text-align:center;opacity:0"><span class="pill" style="font-size:38px;background:rgba(14,10,14,0.85);color:#fff4df;border:2px solid rgba(255,220,160,0.5)">thecoastalcalm.com · +91 88704 67560</span></div>
+      </div>
+      <div id="flash"></div>
+
+      <audio id="vo0" class="clip" data-start="0.35" data-duration="3.07" src="assets/vo/s0.wav" data-track-index="1"></audio>
+      <audio id="vo1" class="clip" data-start="4.1" data-duration="1.98" src="assets/vo/s1.wav" data-track-index="2"></audio>
+      <audio id="vo2" class="clip" data-start="9.5" data-duration="0.98" src="assets/vo/s2.wav" data-track-index="3"></audio>
+      <audio id="vo3" class="clip" data-start="11.0" data-duration="0.83" src="assets/vo/s3.wav" data-track-index="4"></audio>
+      <audio id="vo4" class="clip" data-start="12.75" data-duration="1.59" src="assets/vo/s4.wav" data-track-index="5"></audio>
+      <audio id="vo5" class="clip" data-start="14.55" data-duration="2.36" src="assets/vo/s5.wav" data-track-index="6"></audio>
+      <audio id="vo6" class="clip" data-start="17.45" data-duration="1.42" src="assets/vo/s6.wav" data-track-index="7"></audio>
+      <audio id="vo7" class="clip" data-start="19.0" data-duration="1.53" src="assets/vo/s7.wav" data-track-index="8"></audio>
+      <audio id="bgm" class="clip" data-start="0" data-duration="21.4" src="assets/bgm/track.wav" data-volume="0.34" data-track-index="9"></audio>
+      <audio id="bulbs" class="clip" data-start="0" data-duration="21.4" src="assets/sfx/bulbs.wav" data-volume="0.75" data-track-index="10"></audio>
+      <audio id="x0" class="clip" data-start="0.25" data-duration="0.4" src="assets/sfx/click.mp3" data-volume="0.9" data-track-index="11"></audio>
+      <audio id="x1" class="clip" data-start="3.4" data-duration="1.9" src="assets/sfx/whoosh-cinematic.mp3" data-volume="0.4" data-track-index="12"></audio>
+      <audio id="x2" class="clip" data-start="5.75" data-duration="1.25" src="assets/sfx/riser.mp3" data-volume="0.4" data-track-index="13"></audio>
+      <audio id="x3" class="clip" data-start="6.98" data-duration="2.1" src="assets/sfx/impact-bass-1.mp3" data-volume="0.6" data-track-index="14"></audio>
+      <audio id="x4" class="clip" data-start="9.05" data-duration="0.57" src="assets/sfx/whoosh-short.mp3" data-volume="0.5" data-track-index="15"></audio>
+      <audio id="x5" class="clip" data-start="10.5" data-duration="0.57" src="assets/sfx/whoosh-short.mp3" data-volume="0.5" data-track-index="16"></audio>
+      <audio id="x6" class="clip" data-start="11.85" data-duration="1.9" src="assets/sfx/whoosh-cinematic.mp3" data-volume="0.4" data-track-index="17"></audio>
+      <audio id="x7" class="clip" data-start="13.0" data-duration="0.4" src="assets/sfx/pop.mp3" data-volume="0.45" data-track-index="18"></audio>
+      <audio id="x8" class="clip" data-start="14.65" data-duration="0.4" src="assets/sfx/pop.mp3" data-volume="0.5" data-track-index="19"></audio>
+      <audio id="x9" class="clip" data-start="20.6" data-duration="0.4" src="assets/sfx/click.mp3" data-volume="0.9" data-track-index="20"></audio>
+    </div>
+    <script type="module">
+      import * as THREE from 'three';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+      import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+      let seed = 909; const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const cl = (p) => Math.min(1, Math.max(0, p)), V = (x, y, z) => new THREE.Vector3(x, y, z);
+      const $ = (id) => document.getElementById(id);
+      const canvas = $('gl');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false); renderer.toneMapping = THREE.NoToneMapping;
+      const scene = new THREE.Scene(); scene.background = new THREE.Color('#030306');
+      scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+      const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.05, 120);
+      const rt = new THREE.WebGLRenderTarget(1080, 1920, { type: THREE.HalfFloatType, samples: 4 });
+      const composer = new EffectComposer(renderer, rt); composer.setPixelRatio(1); composer.setSize(1080, 1920);
+      composer.addPass(new RenderPass(scene, camera)); const bloom = new UnrealBloomPass(new THREE.Vector2(1080, 1920), 0.55, 0.65, 0.8); composer.addPass(bloom); composer.addPass(new OutputPass());
+      const env = (m, i) => { m.envMapIntensity = i; return m; };
+
+      function cv(w, h, fn, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+      // ---------- the plastered wall behind the lights ----------
+      const bumpT = cv(1024, 1024, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { const v = rnd() * 255 | 0, r = 3 + rnd() * 26; g.strokeStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.10)'; g.lineWidth = 1 + rnd() * 5; g.beginPath(); const x = rnd() * w, y = rnd() * h, a = rnd() * 6.3; g.arc(x, y, r, a, a + 1 + rnd() * 1.4); g.stroke(); } for (let i = 0; i < 26000; i++) { const v = rnd() * 255 | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.12)'; g.fillRect(rnd() * w, rnd() * h, 2, 2); } }, false);
+      bumpT.wrapS = bumpT.wrapT = THREE.RepeatWrapping; bumpT.repeat.set(7, 7);
+      const wallT = cv(512, 512, (g, w, h) => { g.fillStyle = '#e9ddc9'; g.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { const x = rnd() * w, y = rnd() * h, r = 30 + rnd() * 90; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(150,120,85,0.10)'); q.addColorStop(1, 'rgba(150,120,85,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); } });
+      wallT.wrapS = wallT.wrapT = THREE.RepeatWrapping; wallT.repeat.set(3, 3);
+      const wallM = env(new THREE.MeshStandardMaterial({ map: wallT, bumpMap: bumpT, bumpScale: 1.6, roughness: 0.92 }), 0.006);
+      const W1 = new THREE.Group(); scene.add(W1);   // the letters world
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(90, 60), wallM); wall.position.z = -1.5; wall.receiveShadow = true; W1.add(wall);
+      const moon = new THREE.DirectionalLight('#6f8cff', 0.06); moon.position.set(-6, 9, 8); scene.add(moon);
+
+      const black = env(new THREE.MeshStandardMaterial({ color: '#15130f', roughness: 0.5, metalness: 0.5 }), 0.25);
+      const brass = env(new THREE.MeshStandardMaterial({ color: '#a5732c', roughness: 0.28, metalness: 1 }), 0.55);
+      const wireM = env(new THREE.MeshStandardMaterial({ color: '#0d0c0b', roughness: 0.7 }), 0.3);
+      const WARM = new THREE.Color(1.0, 0.56, 0.17), HOT = new THREE.Color(1.0, 0.80, 0.46);
+      const haloT = cv(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.12, 'rgba(255,255,255,0.42)'); r.addColorStop(0.4, 'rgba(255,255,255,0.1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
+      const haloMat = () => new THREE.SpriteMaterial({ map: haloT, color: '#ffa64d', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+
+      // ---------- the hero bulb: teardrop glass, coiled filament, ridged socket ----------
+      const glassGeo = new THREE.LatheGeometry(new THREE.SplineCurve([[0.001, -0.62], [0.07, -0.61], [0.14, -0.575], [0.19, -0.51], [0.205, -0.44], [0.19, -0.365], [0.15, -0.29], [0.105, -0.22], [0.085, -0.16], [0.08, -0.1]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(56), 56);
+      class Coil extends THREE.Curve { getPoint(t) { const a = t * Math.PI * 2 * 7, k = Math.sin(t * Math.PI * 4) * 0.055; return V(-0.075 + t * 0.15 + 0.011 * Math.cos(a) * 0.4, -0.40 + Math.abs(Math.sin(t * Math.PI * 3)) * 0.12 + 0.012 * Math.sin(a), 0.012 * Math.cos(a) + k * 0.4); } }
+      const coilGeo = new THREE.TubeGeometry(new Coil(), 220, 0.0055, 6, false);
+      function heroBulb() {
+        const g = new THREE.Group();
+        const glassM = new THREE.MeshPhysicalMaterial({ color: '#1c120a', roughness: 0.02, metalness: 0, transparent: true, opacity: 0.2, envMapIntensity: 0.75, clearcoat: 1, emissive: '#ff9a35', emissiveIntensity: 0, side: THREE.DoubleSide, depthWrite: false });
+        const gl = new THREE.Mesh(glassGeo, glassM); gl.renderOrder = 3; g.add(gl);
+        const fM = new THREE.MeshBasicMaterial({ color: '#2a1608', toneMapped: false }); g.add(new THREE.Mesh(coilGeo, fM));
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.2, 10), env(new THREE.MeshStandardMaterial({ color: '#caa778', roughness: 0.2, transparent: true, opacity: 0.6 }), 0.5)); st.position.y = -0.22; g.add(st);
+        for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.011, 8, 28), brass); r.rotation.x = Math.PI / 2; r.position.y = -0.13 + i * 0.022; g.add(r); }
+        const so = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.098, 0.17, 28), black); so.position.y = 0.02; g.add(so);
+        for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.094 - i * 0.005, 0.008, 8, 28), black); r.rotation.x = Math.PI / 2; r.position.y = -0.04 + i * 0.045; g.add(r); }
+        const h = new THREE.Sprite(haloMat()); h.position.y = -0.38; h.scale.setScalar(2.2); g.add(h);
+        g.userData = { glassM, fM, h }; return g;
+      }
+      function lightHero(b, v) { const u = b.userData; u.fM.color.setRGB(0.10 + v * 2.6, 0.05 + v * 1.5, 0.02 + v * 0.5); u.glassM.emissiveIntensity = v * 0.42; u.glassM.opacity = 0.2 + v * 0.03; u.h.material.opacity = Math.min(0.6, v * 0.2); }
+
+      // ---------- the main wire with hero bulbs ----------
+      const wy = (x) => 6.55 + 0.016 * x * x;
+      const wirePts = []; for (let i = 0; i <= 80; i++) { const x = -13 + i * 26 / 80; wirePts.push(V(x, wy(x) + 0.12, Math.sin(x * 5) * 0.012)); }
+      const wireCurve = new THREE.CatmullRomCurve3(wirePts);
+      W1.add(new THREE.Mesh(new THREE.TubeGeometry(wireCurve, 500, 0.026, 8), wireM));
+      { const tw = wirePts.map((p, i) => V(p.x, p.y + Math.sin(i * 2.1) * 0.02, p.z + Math.cos(i * 2.1) * 0.03)); W1.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tw), 500, 0.018, 6), wireM)); }
+      const HB = []; for (let k = 0; k < 14; k++) { const x = -6.3 + k * 0.97; const b = heroBulb(); b.position.set(x, wy(x), 0); W1.add(b); HB.push({ b, x, t: [0.8, 0.28, 1.2, 1.75, 2.3, 2.58, 2.83, 3.06, 3.27, 3.46, 3.58, 3.66, 3.72, 3.78][k], ph: rnd() * 6 }); }
+
+      // ---------- stroke letters ----------
+      const arc = (cx, cy, rx, ry, a0, a1, n = 22) => { const o = []; for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; o.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); } return o; };
+      const bowl = [[0, 1.6], [0.5, 1.6], ...arc(0.5, 1.18, 0.42, 0.42, 90, -90, 14), [0, 0.76]];
+      const GL = {
+        R: [[[0, 0], [0, 1.6]], bowl.slice(1), [[0.45, 0.62], [0.95, 0]]], O: [arc(0.5, 0.8, 0.52, 0.8, 90, 450, 40)], F: [[[0, 0], [0, 1.6], [0.88, 1.6]], [[0.2, 0.82], [0.7, 0.82]]],
+        T: [[[0, 1.6], [1, 1.6]], [[0.5, 1.4], [0.5, 0]]], P: [[[0, 0], [0, 1.6]], bowl.slice(1)], N: [[[0, 0], [0, 1.6], [0.95, 0], [0.95, 1.6]]], I: [[[0.5, 0], [0.5, 1.6]]],
+        G: [[...arc(0.52, 0.8, 0.52, 0.8, 42, 352, 36), [1.03, 0.78], [0.6, 0.78]]], H: [[[0, 0], [0, 1.6]], [[0.95, 0], [0.95, 1.6]], [[0.2, 0.8], [0.78, 0.8]]],
+        S: [[...arc(0.5, 1.2, 0.44, 0.4, 38, 270, 22), ...arc(0.5, 0.4, 0.46, 0.4, 90, -142, 22)]],
+      };
+      const coreGeo = new THREE.SphereGeometry(0.094, 14, 10), shellGeo = new THREE.SphereGeometry(0.118, 18, 14), capGeo = new THREE.CylinderGeometry(0.05, 0.06, 0.09, 10); capGeo.rotateX(Math.PI / 2);
+      const LET = [];
+      function letter(ch, cx, top, sx, sy, k, hangY) {
+        const g = new THREE.Group(); g.position.set(cx, hangY, 0); W1.add(g); const drop = hangY - top; const pts = [];
+        for (const pl of GL[ch]) { const c = new THREE.CurvePath(); const p3 = pl.map(([x, y]) => V((x - 0.5) * sx, -drop - (1.6 - y) / 1.6 * sy, 0));
+          for (let i = 1; i < p3.length; i++) c.add(new THREE.LineCurve3(p3[i - 1], p3[i]));
+          const L = c.getLength(), n = Math.max(2, Math.round(L / 0.225));
+          for (let i = 0; i <= n; i++) pts.push(c.getPointAt(Math.min(0.9999, i / n)));
+          for (let i = 1; i < p3.length; i++) { const d = p3[i].clone().sub(p3[i - 1]); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, d.length() + 0.02, 6), black); m.position.copy(p3[i]).add(p3[i - 1]).multiplyScalar(0.5); m.position.z = -0.13; m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); g.add(m); } }
+        const uniq = []; for (const p of pts) if (!uniq.some((q) => q.distanceTo(p) < 0.14)) uniq.push(p);
+        const n = uniq.length, core = new THREE.InstancedMesh(coreGeo, new THREE.MeshBasicMaterial({ toneMapped: false }), n), cap = new THREE.InstancedMesh(capGeo, brass, n);
+        const shell = new THREE.InstancedMesh(shellGeo, new THREE.MeshPhysicalMaterial({ color: '#ffc27d', transparent: true, opacity: 0.13, roughness: 0.04, clearcoat: 1, envMapIntensity: 0.55, depthWrite: false }), n);
+        const M = new THREE.Matrix4(); uniq.forEach((p, i) => { M.makeTranslation(p.x, p.y, 0.02); core.setMatrixAt(i, M); shell.setMatrixAt(i, M); M.makeTranslation(p.x, p.y, -0.1); cap.setMatrixAt(i, M); core.setColorAt(i, new THREE.Color(0, 0, 0)); });
+        shell.renderOrder = 3; core.frustumCulled = shell.frustumCulled = cap.frustumCulled = false; g.add(core, shell, cap);
+        for (const s of [-0.3, 0.3]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, drop, 5), wireM); m.position.set(s * sx, -drop / 2, -0.1); g.add(m); }
+        const pl = new THREE.PointLight('#ff9238', 0, 9, 1.7); pl.position.set(0, -drop - sy / 2, 0.55); g.add(pl);
+        const halo = new THREE.Sprite(haloMat()); halo.position.set(0, -drop - sy / 2, -0.6); halo.scale.set(sx * 3.4, sy * 2.6, 1); g.add(halo);
+        LET.push({ g, core, n, pl, halo, k, ph: rnd() * 6, off: uniq.map(() => rnd()) });
+      }
+      const wy2 = (x) => 2.95 + 0.012 * x * x;
+      'ROOFTOP'.split('').forEach((c, i) => { const x = -4.44 + i * 1.48; letter(c, x, 5.55, 1.02, 2.05, i, wy(x) + 0.1); });
+      'NIGHTS'.split('').forEach((c, i) => { const x = -4.3 + i * 1.72; letter(c, x, 2.35, 1.2, 2.5, 7 + i, wy2(x)); });
+      { const p = []; for (let i = 0; i <= 60; i++) { const x = -13 + i * 26 / 60; p.push(V(x, wy2(x), -0.1)); } W1.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 300, 0.024, 7), wireM)); }
+
+      // ---------- bougainvillea and the terracotta parapet ----------
+      const jaliT = cv(512, 256, (g, w, h) => { g.fillStyle = '#b4532f'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 128) { g.fillStyle = '#1c0c06'; for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { g.beginPath(); g.ellipse(x + 64 + dx * 30, 128 + dy * 52, dx ? 24 : 18, dy ? 40 : 22, 0, 0, 6.3); g.fill(); } g.strokeStyle = '#e3d2b8'; g.lineWidth = 14; g.strokeRect(x, 6, 128, h - 12); } });
+      jaliT.wrapS = THREE.RepeatWrapping; jaliT.repeat.set(4, 1);
+      const ledge = new THREE.Mesh(new THREE.BoxGeometry(40, 0.35, 1.0), env(new THREE.MeshStandardMaterial({ color: '#e0d2bb', bumpMap: bumpT, roughness: 0.9 }), 0.02)); ledge.position.set(0, -3.3, -1.2); W1.add(ledge);
+      const jali = new THREE.Mesh(new THREE.PlaneGeometry(18, 2.1), env(new THREE.MeshStandardMaterial({ map: jaliT, roughness: 0.85 }), 0.02)); jali.position.set(0, -4.7, -1.45); W1.add(jali);
+      const petal = new THREE.Shape(); petal.moveTo(0, 0); petal.bezierCurveTo(0.09, 0.03, 0.1, 0.16, 0, 0.24); petal.bezierCurveTo(-0.1, 0.16, -0.09, 0.03, 0, 0);
+      const petalGeo = new THREE.ShapeGeometry(petal, 8); { const p = petalGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.abs(p.getX(i)) * 0.45 + p.getY(i) * p.getY(i) * 0.9); petalGeo.computeVertexNormals(); }
+      const NP = 2400, pm = new THREE.InstancedMesh(petalGeo, env(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.75 }), 0.03), NP); { const o = new THREE.Object3D(), col = new THREE.Color(); let i = 0;
+        const vines = []; for (let v = 0; v < 13; v++) { const L = v < 7; vines.push({ x0: L ? -8.6 + rnd() * 1.2 : 5.6 + rnd() * 1.4, y0: L ? 9.6 : -1.2 + rnd(), dx: L ? 1.2 + rnd() * 2.4 : -0.7 - rnd() * 1.5, dy: L ? -1.6 - rnd() * 2.6 : -2.2 - rnd() * 2.2 }); }
+        while (i < NP) { const v = vines[i % vines.length], t = rnd(); const x = v.x0 + v.dx * t + (rnd() - 0.5) * 0.55, y = v.y0 + v.dy * t * (0.55 + 0.45 * t) + (rnd() - 0.5) * 0.5; if (x > -6.7 && x < 0 && y < 8.6) continue; o.position.set(x, y, -1.1 + rnd() * 0.9); o.rotation.set(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3); o.scale.setScalar(0.65 + rnd() * 0.75); o.updateMatrix(); pm.setMatrixAt(i, o.matrix); const lf = rnd() < 0.36; col.set(lf ? (rnd() < 0.5 ? '#2f5a26' : '#4a7a30') : (rnd() < 0.5 ? '#d41f72' : '#a81a66')); pm.setColorAt(i, col); i++; } }
+      pm.frustumCulled = false; W1.add(pm);
+      const trav = new THREE.PointLight('#ffa64d', 0, 7, 1.8); W1.add(trav);
+      // spark that runs ahead along the wire
+      const spark = new THREE.Sprite(haloMat()); spark.material.color.set('#fff0c8'); W1.add(spark);
+
+      // ---------- prints pegged to the wire ----------
+      const W2 = new THREE.Group(); W2.position.x = 100; scene.add(W2);
+      const wall2 = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), wallM); wall2.position.z = -1.6; W2.add(wall2);
+      const wy3 = (x) => 3.55 + 0.012 * (x - 3) * (x - 3); { const p = []; for (let i = 0; i <= 60; i++) { const x = -10 + i * 0.45; p.push(V(x, wy3(x), 0)); } W2.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 300, 0.03, 8), wireM)); }
+      const TX = []; const paperM = env(new THREE.MeshStandardMaterial({ color: '#f3ead9', roughness: 0.9 }), 0.12), pegM = env(new THREE.MeshStandardMaterial({ color: '#b98850', roughness: 0.65 }), 0.1);
+      function print(id, x) { const g = new THREE.Group(); g.position.set(x, wy3(x), 0.06); W2.add(g); const t = new THREE.Texture($(id)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TX.push(t);
+        const PW = 3.5, PH = PW * 16 / 9; const pap = new THREE.Mesh(new THREE.BoxGeometry(PW + 0.34, PH + 0.34, 0.03), paperM); pap.position.y = -PH / 2 - 0.2; g.add(pap);
+        const im = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: t })); im.position.set(0, -PH / 2 - 0.2, 0.018); g.add(im);
+        const sh = new THREE.Mesh(new THREE.PlaneGeometry(PW + 1.6, PH + 1.6), new THREE.MeshBasicMaterial({ map: cv(128, 128, (q) => { q.filter = 'blur(10px)'; q.fillStyle = 'rgba(0,0,0,0.75)'; q.fillRect(24, 20, 80, 88); }), transparent: true, depthWrite: false })); sh.position.set(0.5, -PH / 2 - 0.65, -1.5); g.add(sh);
+        for (const s of [-1, 1]) { const pg = new THREE.Group(); for (const d of [-0.035, 0.035]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.52, 0.06), pegM); b.position.z = d; pg.add(b); } const sp = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 18), brass); sp.position.z = 0.08; pg.add(sp); pg.position.set(s * 1.2, -0.08, 0.05); g.add(pg); }
+        return { g, im, cy: wy3(x) - PH / 2 - 0.2, x, PW }; }
+      const PR = [print('imSunset', 0), print('imNight', 5.4)];
+      const HB2 = []; for (let k = 0; k < 12; k++) { const x = -5 + k * 1.35; if ([0, 5.4].some((p) => Math.abs(p - x) < 0.0)) continue; const b = heroBulb(); b.scale.setScalar(1.25); b.position.set(x, wy3(x) - 0.12, 0.28); W2.add(b); HB2.push({ b, ph: rnd() * 6 }); }
+      const L2 = [0, 1, 2].map((i) => { const l = new THREE.PointLight('#ffa64d', 2.6, 14, 1.6); l.position.set(-1.8 + i * 4.4, 3, 1.6); W2.add(l); return l; });
+
+      // ---------- out-of-focus bulbs flying past the lens over the real photo ----------
+      const W3 = new THREE.Group(); W3.position.x = -100; scene.add(W3);
+      const discT = cv(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 124); r.addColorStop(0, 'rgba(255,255,255,0.55)'); r.addColorStop(0.8, 'rgba(255,255,255,0.65)'); r.addColorStop(0.93, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
+      const BK = []; for (let i = 0; i < 26; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: discT, color: rnd() < 0.5 ? '#c9741f' : '#b85f16', transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); const u = i / 25; m.position.set(-5.5 + u * 11, 2.6 + (u - 0.5) * (u - 0.5) * 6 + (rnd() - 0.5) * 0.7, rnd() * 9); m.scale.setScalar(0.45 + rnd() * 0.5); W3.add(m); BK.push(m); }
+
+      // twinkle over the real bulbs in the photos
+      const DG = [[748, 470, 260], [508, 574, 220], [342, 610, 190], [224, 640, 170], [78, 672, 150], [136, 708, 120]], NG = [[934, 672, 220], [828, 700, 170], [754, 714, 160], [676, 720, 140], [950, 750, 150], [100, 716, 120], [230, 752, 110], [450, 752, 110], [590, 806, 110], [150, 742, 100]];
+      const mk = (host, arr) => arr.map(([x, y, s], i) => { const d = document.createElement('div'); d.className = 'glow'; d.style.cssText = 'left:' + (x - s / 2) + 'px;top:' + (y - s / 2) + 'px;width:' + s + 'px;height:' + s + 'px'; host.appendChild(d); return { d, x, y, i }; });
+      const dG = mk($('dg'), DG), nG = mk($('ng'), NG);
+
+      // ---------- state ----------
+      const S = { time: 0, px: -5.3, py: 6.95, pz: 2.5, tx: -5.3, ty: 7.0, tz: 0, sy: -120, roll: 0, power: 1, off: 0, mode: 1, rev: 0, dz: 1, dx: 0, nz: 1.12, fly: 0, sway: 1, l2: 1 };
+      const flick = (t, t0, ph) => { const d = t - t0; if (d < 0) return 0; if (d < 0.05) return 1.5; if (d < 0.1) return 0.25; if (d < 0.16) return 1.25; if (d < 0.2) return 0.6; return 1 + 0.28 * Math.exp(-(d - 0.2) * 5) + Math.sin(d * 9 + ph * 7) * 0.025; };
+      const up = V(0, 1, 0), tv = V(0, 0, 0), c0 = new THREE.Color();
+      function draw() {
+        TX.forEach((x) => { if (!x.userData.up && x.image.complete && x.image.naturalWidth) { x.needsUpdate = true; x.userData.up = 1; } }); const t = S.time, m = S.mode; W1.visible = m === 1; W2.visible = m === 2; W3.visible = m === 3;
+        canvas.style.mixBlendMode = m === 3 ? 'screen' : 'normal'; canvas.style.opacity = m === 4 ? 0 : 1;
+        scene.background.set(m === 3 ? '#000000' : '#030306'); bloom.strength = m === 3 ? 0.15 : m === 2 ? 0.25 : 0.42;
+        if (m === 1) {
+          let mac = 0; HB.forEach((h) => { const dead = cl((S.off * 1.3 - (h.x + 7) / 14 * 0.8) * 4); const v = flick(t, h.t, h.ph) * (1 - dead) * S.power; lightHero(h.b, v); h.b.rotation.z = Math.sin(t * 1.5 + h.ph) * 0.06 * S.sway; h.b.rotation.x = Math.sin(t * 1.1 + h.ph * 2) * 0.05; if (Math.abs(h.x - S.px) < 1.1) mac = Math.max(mac, v); });
+          trav.position.set(S.px + 0.1, 6.0, 0.9); trav.intensity = mac * 0.95 * cl(1 - (S.pz - 3) / 5);
+          LET.forEach((L) => { const t0 = 3.95 + L.k * 0.2; let sum = 0; const dead = cl((S.off * 1.5 - L.k / 13) * 5);
+            for (let i = 0; i < L.n; i++) { let v = flick(t, t0 + i / L.n * 0.22, L.off[i] * 6) * (1 - dead) * S.power; v *= 1 + Math.sin(t * 5 + L.off[i] * 40) * 0.05; sum += v; c0.copy(WARM).lerp(HOT, cl((v - 0.7) * 0.9)).multiplyScalar(0.03 + v * 1.12); L.core.setColorAt(i, c0); }
+            L.core.instanceColor.needsUpdate = true; const a = sum / L.n; L.pl.intensity = a * 1.5; L.halo.material.opacity = Math.min(0.3, a * 0.06);
+            const kick = t > t0 ? Math.sin((t - t0) * 9) * Math.exp(-(t - t0) * 2.2) * 0.07 : 0; L.g.rotation.z = (Math.sin(t * 1.35 + L.ph) * 0.022 + kick) * S.sway; L.g.rotation.x = Math.sin(t * 1.1 + L.ph) * 0.03 * S.sway; });
+          const sx = -6.3 + 12.6 * Math.pow(cl((t - 0.5) / 3.2), 1.5); spark.position.set(sx + 0.5, wy(sx + 0.5) + 0.12, 0.06); spark.material.opacity = t > 0.5 && t < 3.6 ? 0.9 : 0; spark.scale.setScalar(0.5 + Math.sin(t * 60) * 0.12);
+        }
+        if (m === 2) { PR.forEach((p, i) => { p.g.rotation.z = Math.sin(t * 1.6 + i * 2) * 0.018; p.g.rotation.y = Math.sin(t * 1.2 + i) * 0.05 * S.sway; }); HB2.forEach((h) => { lightHero(h.b, 0.8 + Math.sin(t * 7 + h.ph) * 0.04); h.b.rotation.z = Math.sin(t * 1.5 + h.ph) * 0.06; }); }
+        if (m === 3) BK.forEach((b, i) => { b.material.opacity = (0.42 + 0.14 * Math.sin(t * 4 + i * 2)) * cl(S.rev * 3) * cl(1.25 - S.fly); });
+        const ox = m === 2 ? 100 : m === 3 ? -100 : 0;
+        camera.position.set(S.px + ox, S.py, S.pz); up.set(Math.sin(S.roll), Math.cos(S.roll), 0); camera.up.copy(up); camera.lookAt(tv.set(S.tx + ox, S.ty, S.tz)); camera.setViewOffset(1080, 1920, 0, S.sy, 1080, 1920); camera.updateMatrixWorld();
+        // photos
+        $('duskIn').style.transform = 'translate(' + S.dx + 'px,0) scale(' + S.dz + ')'; $('duskIn').style.transformOrigin = '62% 34%';
+        const R = S.rev * 2100; const mask = 'radial-gradient(circle at 620px 560px, #000 ' + (R * 0.62).toFixed(1) + 'px, rgba(0,0,0,0) ' + Math.max(1, R).toFixed(1) + 'px)'; $('duskOn').style.webkitMaskImage = mask; $('duskOn').style.maskImage = mask;
+        dG.forEach((g) => { const on = cl((R - Math.hypot(g.x - 620, g.y - 560)) / 160); g.d.style.opacity = on * (0.55 + 0.2 * Math.sin(t * 6 + g.i * 1.7)) + Math.max(0, 0.6 - Math.abs(R - Math.hypot(g.x - 620, g.y - 560) - 200) / 300); });
+        $('nightIn').style.transform = 'scale(' + S.nz + ')'; $('nightIn').style.transformOrigin = '56% 38%'; nG.forEach((g) => { g.d.style.opacity = 0.35 + 0.25 * Math.sin(t * 5 + g.i * 2.3); });
+        composer.render();
+      }
+
+      const st = gsap.timeline({ paused: true }), tl = gsap.timeline({ paused: true });
+      const cam = (t, d, o, e = 'sine.inOut') => st.to(S, Object.assign({ duration: d, ease: e }, o), t);
+      const set = (t, o) => st.set(S, o, t);
+      const show = (el, t) => tl.set(el, { opacity: 1 }, t), hide = (el, t) => tl.set(el, { opacity: 0 }, t);
+      const rise = (el, t, d = 0.4) => tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: d, ease: 'power3.out', immediateRender: false }, t);
+      const slam = (el, t) => tl.fromTo(el, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'expo.out', immediateRender: false }, t);
+      const out = (el, t) => tl.to(el, { opacity: 0, y: -24, duration: 0.22, ease: 'power2.in' }, t - 0.22);
+      const flash = (t, p, d = 0.45) => { tl.set('#flash', { opacity: p }, t); tl.to('#flash', { opacity: 0, duration: d, ease: 'power2.out' }, t + 0.02); };
+      const pop = (el, t) => tl.fromTo(el, { opacity: 0, x: -70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: 'back.out(1.8)', immediateRender: false }, t);
+      st.to(S, { time: 21.4, duration: 21.4, ease: 'none' }, 0);
+
+      // A. one bulb, then the camera chases the current along the wire
+      cam(0, 0.95, { pz: 2.15 }, 'sine.out');
+      cam(0.95, 2.5, { px: 2.2, tx: 2.75, roll: 0.07 }, 'power2.in');
+      cam(0.95, 2.4, { py: 6.35, ty: 6.45, pz: 2.9 }, 'sine.inOut');
+      tl.set('#a1', { opacity: 1 }, 0); rise('#a2', 1.15); out('#gA', 3.5);
+      // B. whip back: the letters wake up one by one
+      cam(3.42, 1.0, { px: 0, py: 2.4, pz: 31.5, tx: 0, ty: 3.0, roll: 0, sy: 120 }, 'power3.inOut');
+      cam(4.42, 2.0, { pz: 29, px: 0.9 }, 'sine.inOut');
+      show('#gB', 4.1); rise('#b1', 4.1); out('#gB', 6.55);
+      st.to(S, { power: 0.35, duration: 0.07, repeat: 3, yoyo: true, ease: 'none' }, 6.25);
+      st.to(S, { power: 2.6, duration: 0.4, ease: 'power3.in' }, 6.6); cam(6.5, 0.5, { pz: 7.5, py: 3.3, ty: 3.3, px: 0, sy: 0 }, 'power3.in');
+      // C. the real terrace: dark, then the lights run across it
+      set(7.0, { mode: 3, power: 1, px: 0, py: 2.3, pz: 15, tx: 0, ty: 2.1, tz: 0, sy: 0, dz: 1.22, dx: 30 }); flash(7.0, 0.5, 0.25); show('#pDusk', 7.0);
+      st.to(S, { rev: 1, duration: 1.3, ease: 'power2.inOut' }, 7.2); st.to(S, { dz: 1.02, dx: 0, duration: 2.1, ease: 'power3.out' }, 7.0);
+      cam(7.1, 2.05, { pz: 4.2, py: 1.2, fly: 0.75 }, 'power1.in');
+      show('#gC', 7.25); slam('#c1', 7.25); rise('#c2', 7.65); out('#gC', 9.1);
+      // D. photos pegged on the wire: sunset, then the lights
+      set(9.15, { mode: 2, px: -4.2, py: 2.2, pz: 15.5, tx: -0.8, ty: 0.3, tz: 0, roll: -0.06, sy: -265 }); hide('#pDusk', 9.15); flash(9.15, 0.35, 0.3);
+      cam(9.15, 1.3, { px: 0.3, tx: 0, py: 0.3, pz: 12.2, roll: 0.01 }, 'power3.out');
+      show('#gD', 9.35); slam('#d1', 9.4); out('#gD', 10.65);
+      cam(10.5, 0.65, { px: 5.4, tx: 5.4, roll: 0 }, 'power4.inOut');
+      show('#gD2', 10.95); slam('#d2', 10.98); out('#gD2', 11.95);
+      const N = PR[1]; cam(11.75, 0.75, { px: 5.4, tx: 5.4, py: N.cy, ty: N.cy, pz: 8.55, sy: 0 }, 'power2.in'); st.to(S, { pz: N.PW / (2 * Math.tan(20 * Math.PI / 180) * 0.5625) + 0.08, sway: 0, duration: 0.45, ease: 'power3.in' }, 12.05);
+      // E. inside the photo: who gets the terrace
+      set(12.5, { mode: 4, nz: 1.0 }); show('#pNight', 12.5); st.to(S, { nz: 1.32, duration: 4.7, ease: 'sine.inOut' }, 12.5); flash(12.5, 0.25, 0.3);
+      show('#gF', 12.6); rise('#f1', 12.65); pop('#k1', 13.0); pop('#k2', 14.65); tl.fromTo('#k2', { scale: 1 }, { scale: 1.04, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, 15.5); out('#gF', 17.15);
+      // F. back to the sign, the ask, then lights out (loops to the first frame)
+      set(17.2, { mode: 1, sway: 1.4, px: -5, py: -1, pz: 17, tx: 0, ty: 3.4, roll: -0.05, sy: 120, power: 1 }); hide('#pNight', 17.2); flash(17.2, 0.4, 0.35);
+      cam(17.2, 1.5, { px: 0, py: 2.4, pz: 30, ty: 3.0, roll: 0, sy: 240 }, 'power3.out'); cam(18.7, 1.9, { px: -0.9, pz: 29.2 }, 'sine.inOut');
+      show('#gE', 17.4); tl.fromTo('#e1', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, 17.5); tl.fromTo('#e2', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, 17.8);
+      tl.fromTo('#e1', { scale: 1 }, { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, 18.5);
+      st.to(S, { off: 1, duration: 0.7, ease: 'none' }, 19.95); st.set(S, { power: 0 }, 20.64); tl.to('#gE', { opacity: 0, duration: 0.3 }, 20.9);
+      cam(20.6, 0.8, { px: -5.3, py: 6.95, pz: 2.5, tx: -5.3, ty: 7.0, sy: -120 }, 'power2.inOut');
+
+      window.__timelines = window.__timelines || {}; window.__timelines['main'] = tl;
+      window.addEventListener('hf-seek', (e) => { st.totalTime(e.detail.time); draw(); });
+      st.totalTime(0); draw();
+    </script>
+  </body>
+</html>
