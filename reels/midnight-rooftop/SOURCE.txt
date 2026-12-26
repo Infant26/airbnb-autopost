@@ -1,0 +1,5 @@
+"Midnight on the Rooftop", New Year 2027 reel, 26 Dec 2026 (user's shot-by-shot brief)
+User's answers: fully booked 31 Dec -> greeting + 2027 invite, no whole-house NYE offer. Sea: fly from the roof to Rock Beach (terrace has no sea view). Photo instead of footage. Voiceover approved, first line changed to "In 2027, end your nights on a rooftop in Pondy." because the house is full this year.
+3D: Blender 5.3 Cycles (path traced) instead of Three.js, for real glass, chrome, water and depth of field. Scripts in blender/ (common.py, roof.py, sea.py) and post.py (bloom, parallax photo, ripple).
+Rooftop model follows the real terrace: yellow pergola, solar roof, mosaic benches on brick, beige tiles, cream walls. Photo: media/site/Terrace.jpg (AI-edited night photo, user knows); fireworks in its sky are added.
+Voice bf_isabella 0.98. Music MusicGen piano + strings, swell at 12.55 s (2027 forms). SFX synthesised in sfx.py.

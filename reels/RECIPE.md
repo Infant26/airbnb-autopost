@@ -1,7 +1,18 @@
 # Coastal Calm reel recipe
 
-How every reel for @the_coastal_calm gets made. Updated 11 Dec 2026 with everything the user has taught us since October.
+How every reel for @the_coastal_calm gets made. Updated 26 Dec 2026 with everything the user has taught us since October.
 Where this file and an older reel disagree, this file wins.
+
+## The standard: every reel must match midnight-rooftop
+
+Set by the user on 26 Dec 2026: "this is our standard moving forward, every reels we make should be this standard from now."
+Before showing any reel, compare its frames side by side with `midnight-rooftop/midnight-rooftop.mp4`. If it looks less real or moves less smoothly, fix it first. Don't show it.
+
+- Realistic light, glass, metal and water (Blender Cycles), with real depth of field and motion blur.
+- The real house, modelled from its photos, plus the real photos.
+- One continuous camera journey, where each scene flows into the next.
+- Plain words a guest would say, and sound on every visible event.
+- Allow about 2 hours to build. If a deadline is too tight for that, tell the user instead of lowering the quality.
 
 ## The five rules that matter most
 
@@ -40,6 +51,17 @@ Liked or approved:
 - **exploded-floors v2** (10 Dec): rich house model in sunset light, floors lifting apart with label lines to real photos.
 
 - **string-lights** (11 Dec): **the motion benchmark.** The user: "i really like this smooth 3D animations and motion of this reel... follow for future." See "Motion standard" below.
+- **midnight-rooftop** (26 Dec): **the new quality bar** ("wowwww, just wowww"). Path-traced in Blender Cycles, not Three.js: glass bulb, the real terrace modelled in 3D, chrome countdown from the sea, 2026 to 2027 in sparks, ripple into the terrace photo.
+- **ocean-rise** (14 Dec) was rejected as "AI slop": wordplay script, Three.js water, plain house model. Never posted.
+
+## Blender method (default for 3D hero shots since midnight-rooftop)
+
+- Reuse the scripts in `midnight-rooftop/blender/`: `common.py` (helpers), `roof.py`, `sea.py`, `post.py` (bloom, photo parallax, ripple). HyperFrames only adds text and audio.
+- Test at 34% size and 24 samples (about 2 s a frame) before any full render.
+- Full render on this 8 GB Mac: 75%, 36 samples, `PD=0 DG=0`, batches of about 60 frames, about 10 s a frame.
+- Chrome needs something bright behind the camera to reflect. Keep spark and firework brightness low or they go white.
+- Encode JPG frames with `scale=in_range=full:out_range=tv`, or blacks turn grey.
+- Before building, ask about anything in the brief that clashes with the facts, and whether the dates are still free.
 
 Rejected or weak:
 - **homes-shield** (1 Nov): abstract dome and worry cards, hypothetical hook. Under 100 views, "bland".
@@ -85,6 +107,7 @@ When the house appears in 3D, match the real front and rooms:
 | 7 Dec | sand-house | glowing particles + bloom | "Most of you lose..." | bm_george | chillhop |
 | 10 Dec | exploded-floors | exploded house model | "4 levels, 1 bathtub" | am_michael | product plucks |
 | 11 Dec | string-lights | bulbs on a wire spell ROOFTOP NIGHTS | "9 PM in Pondy..." (accusing question) | af_heart | French nu-disco, muffled then drop |
+| 26 Dec | midnight-rooftop | bulb to rooftop to sea, chrome countdown | "Before the clock strikes 12..." | bf_isabella | piano and strings, swell at 2027 |
 
 Banned openers: "Stop...". "Don't..." has been used twice, so rest it. The "autos" angle (wasting time in autos) has been used, so pick a new stake.
 

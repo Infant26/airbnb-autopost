@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"><title>Midnight on the Rooftop</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: 'EB Garamond'; }
+      #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .t { position: absolute; left: 80px; right: 80px; text-align: center; color: #fff4e2; line-height: 1.08; opacity: 0; text-shadow: 0 2px 6px rgba(0,0,0,0.55), 0 4px 40px rgba(0,0,0,0.7); }
+      .i { font-style: italic; font-weight: 500; }
+      .g { color: #ffcf8f; }
+      .o { font-family: Outfit; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+      <video id="film" class="clip" data-start="0" data-duration="22" data-track-index="0" src="assets/film.mp4" muted playsinline></video>
+      <div id="t1" class="t i" style="top: 1330px; font-size: 80px">Before the clock<br>strikes 12…</div>
+      <div id="t2" class="t" style="top: 330px; font-size: 80px">End your 2027 nights<br><span class="i g">on a rooftop in Pondy.</span></div>
+      <div id="t3" class="t i g" style="top: 800px; font-size: 66px">Rock Beach, a minute away</div>
+      <div id="t4" class="t" style="top: 290px; font-size: 118px; font-weight: 600">Happy New Year</div>
+      <div id="t5" class="t" style="top: 446px; font-size: 64px">Your people. String lights.<br><span class="i g">Rock Beach, a minute away.</span></div>
+      <div id="e1" class="t" style="top: 520px; font-size: 118px; font-weight: 500; letter-spacing: -1px">The Coastal Calm</div>
+      <div id="e2" class="t i g" style="top: 662px; font-size: 56px">White Town, Pondicherry</div>
+      <div id="e3" class="t" style="top: 860px; font-size: 62px">We're full this New Year's Eve.<br>Come stay with us in 2027.</div>
+      <div id="e4" class="t o" style="top: 1130px; font-size: 48px">WhatsApp +91 88704 67560</div>
+      <div id="e5" class="t o g" style="top: 1204px; font-size: 48px">thecoastalcalm.com</div>
+      <audio id="v0" class="clip" data-start="2.0" data-duration="3.95" src="assets/vo/s0.wav" data-track-index="1"></audio>
+      <audio id="v1" class="clip" data-start="14.9" data-duration="1.47" src="assets/vo/s1.wav" data-track-index="2"></audio>
+      <audio id="v2" class="clip" data-start="16.65" data-duration="1.66" src="assets/vo/s2.wav" data-track-index="3"></audio>
+      <audio id="v3" class="clip" data-start="18.9" data-duration="2.03" src="assets/vo/s3.wav" data-track-index="4"></audio>
+      <audio id="bgm" class="clip" data-start="0" data-duration="22" src="assets/bgm/track.wav" data-volume="0.55" data-track-index="5"></audio>
+      <audio id="ev" class="clip" data-start="0" data-duration="22" src="assets/sfx/events.wav" data-volume="0.8" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const on = (el, t, d = 0.7, y = 26) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'power2.out', immediateRender: false }, t);
+      const off = (el, t, d = 0.35) => tl.to(el, { opacity: 0, duration: d, ease: 'power1.in' }, t - d);
+      on('#t1', 0.65); off('#t1', 2.35);
+      on('#t2', 2.75); off('#t2', 6.0);
+      on('#t3', 6.35, 0.5); off('#t3', 7.75, 0.3);
+      on('#t4', 14.0 + 0.55, 0.6); off('#t4', 18.6);
+      on('#t5', 15.0); off('#t5', 18.6);
+      on('#e1', 18.75, 0.6); on('#e2', 18.95, 0.6); on('#e3', 19.25, 0.6); on('#e4', 19.6, 0.6); on('#e5', 19.75, 0.6);
+      window.__timelines = window.__timelines || {}; window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>
