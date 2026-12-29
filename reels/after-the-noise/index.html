@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"><title>After the Noise</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: 'EB Garamond'; }
+      #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .t { position: absolute; left: 80px; right: 80px; text-align: center; color: #fff8ec; line-height: 1.08; opacity: 0; text-shadow: 0 2px 5px rgba(0,0,0,0.45), 0 4px 38px rgba(0,0,0,0.55); }
+      .i { font-style: italic; font-weight: 500; }
+      .g { color: #ffd9a3; }
+      .o { font-family: Outfit; font-weight: 600; }
+      #n { opacity: 1; font-family: Outfit; font-weight: 800; font-size: 156px; line-height: 0.95; letter-spacing: -4px; text-shadow: 0 0 50px rgba(0,0,0,0.85), 0 3px 14px rgba(0,0,0,0.8); }
+      #n2, #n3 { opacity: 0.75; mix-blend-mode: screen; font-family: Outfit; font-weight: 800; font-size: 156px; line-height: 0.95; letter-spacing: -4px; text-shadow: none; }
+      #n2 { color: #ff1f55; } #n3 { color: #14d8ff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.5" data-width="1080" data-height="1920">
+      <video id="film" class="clip" data-start="0" data-duration="22.5" data-track-index="0" src="assets/film.mp4" muted playsinline></video>
+      <div id="noise" data-layout-allow-overlap>
+        <div id="n2" class="t" style="top: 400px" aria-hidden="true" data-layout-allow-overlap>December<br>was loud.</div>
+        <div id="n3" class="t" style="top: 400px" aria-hidden="true" data-layout-allow-overlap>December<br>was loud.</div>
+        <div id="n" class="t" style="top: 400px" data-layout-allow-overlap>December<br>was loud.</div>
+      </div>
+      <div id="s" class="t i" style="top: 640px; font-size: 92px">Now, let it settle.</div>
+      <div id="js" style="position: absolute; left: 0; right: 0; top: 0; height: 800px; opacity: 0; background: linear-gradient(to bottom, rgba(24,18,48,0.58) 0%, rgba(38,20,44,0.50) 45%, rgba(58,24,34,0.40) 76%, rgba(70,28,26,0) 100%)"></div>
+      <div id="j1" class="t" style="top: 290px; font-size: 104px; font-weight: 500">January<br>in Pondicherry.</div>
+      <div id="j2" class="t i" style="top: 540px; font-size: 76px">Calm skies. Empty beaches.</div>
+      <div id="h1" class="t o" style="top: 1262px; font-size: 58px; text-shadow: none"><span style="display: inline-block; padding: 24px 44px 28px; border-radius: 60px; background: #1d1712; color: #fff8ec">1 minute from Rock Beach</span></div>
+      <div id="cs" style="position: absolute; left: 0; right: 0; top: 380px; height: 520px; opacity: 0; background: radial-gradient(ellipse 52% 50% at 50% 50%, rgba(40,20,8,0.50), rgba(40,20,8,0) 100%)"></div>
+      <div id="c1" class="t i" style="top: 560px; font-size: 100px">Slow mornings.</div>
+      <div id="e1" class="t" style="top: 500px; font-size: 122px; font-weight: 500; letter-spacing: -1px">The Coastal Calm</div>
+      <div id="e2" class="t i g" style="top: 652px; font-size: 60px">1 min from Rock Beach, Pondicherry</div>
+      <div id="e3" class="t" style="top: 860px; font-size: 72px">Book Jan &amp; Feb direct</div>
+      <div id="e4" class="t o g" style="top: 968px; font-size: 62px">thecoastalcalm.com</div>
+      <div id="e5" class="t o" style="top: 1070px; font-size: 48px">WhatsApp +91 88704 67560</div>
+      <audio id="v0" class="clip" data-start="4.45" data-duration="1.43" src="assets/vo/s0.wav" data-track-index="1"></audio>
+      <audio id="v1" class="clip" data-start="6.25" data-duration="1.29" src="assets/vo/s1.wav" data-track-index="1"></audio>
+      <audio id="v2" class="clip" data-start="8.3" data-duration="1.96" src="assets/vo/s2.wav" data-track-index="1"></audio>
+      <audio id="v3" class="clip" data-start="10.65" data-duration="1.85" src="assets/vo/s3.wav" data-track-index="1"></audio>
+      <audio id="v4" class="clip" data-start="12.95" data-duration="1.97" src="assets/vo/s4.wav" data-track-index="1"></audio>
+      <audio id="v5" class="clip" data-start="17.2" data-duration="1.91" src="assets/vo/s5.wav" data-track-index="1"></audio>
+      <audio id="bgm" class="clip" data-start="6.9" data-duration="15.6" src="assets/bgm/track.wav" data-volume="0.5" data-track-index="5"></audio>
+      <audio id="ev" class="clip" data-start="0" data-duration="22.5" src="assets/sfx/events.wav" data-volume="0.95" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const on = (el, t, d = 0.8, y = 22) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'power2.out', immediateRender: false }, t);
+      const off = (el, t, d = 0.45) => tl.to(el, { opacity: 0, duration: d, ease: 'power1.in' }, t - d);
+      // jitter follows the beat frames of the party track; settles to stillness, then goes
+      const K = [[0,16],[0.1,-9],[0.6,13],[0.7,0],[0.93,-24],[1.0,18],[1.13,-8],[1.2,0],[1.4,22],[1.5,-14],[1.6,0],[1.87,-26],[1.93,14],[2.07,0],[2.43,20],[2.53,-10],[2.6,0],[2.8,-22],[2.9,12],[3.0,0],[3.27,18],[3.4,-8],[3.47,0]];
+      for (const [t, x] of K) { tl.set('#n', { x: x * 0.4, skewX: x * 0.12 }, t); tl.set('#n2', { x: 5 + x }, t); tl.set('#n3', { x: -5 - x }, t); }
+      tl.to('#noise', { opacity: 0, duration: 0.5, ease: 'power1.in' }, 3.55);
+      on('#s', 4.75, 1.0, 0); off('#s', 7.3, 0.6);
+      on('#js', 8.3, 1.2, 0); off('#js', 12.8); on('#j1', 8.5, 1.0); on('#j2', 10.3, 0.8); off('#j1', 12.8); off('#j2', 12.8);
+      on('#h1', 12.98, 0.45); off('#h1', 15.25, 0.35);
+      on("#cs", 16.9, 0.9, 0); off("#cs", 18.95); on("#c1", 17.0, 0.9); off("#c1", 18.95);
+      on('#e1', 19.15, 0.7); on('#e2', 19.4, 0.7); on('#e3', 19.7, 0.7); on('#e4', 19.95, 0.7); on('#e5', 20.2, 0.7);
+      window.__timelines = window.__timelines || {}; window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>

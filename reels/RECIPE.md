@@ -1,16 +1,18 @@
 # Coastal Calm reel recipe
 
-How every reel for @the_coastal_calm gets made. Updated 26 Dec 2026 with everything the user has taught us since October.
+How every reel for @the_coastal_calm gets made. Updated 29 Dec 2026 with everything the user has taught us since October.
 Where this file and an older reel disagree, this file wins.
 
-## The standard: every reel must match midnight-rooftop
+## The standard: every reel must match midnight-rooftop and after-the-noise
 
 Set by the user on 26 Dec 2026: "this is our standard moving forward, every reels we make should be this standard from now."
-Before showing any reel, compare its frames side by side with `midnight-rooftop/midnight-rooftop.mp4`. If it looks less real or moves less smoothly, fix it first. Don't show it.
+On 29 Dec they added a second benchmark, after-the-noise: "i liked this one too, add this to our standard level as well."
+Before showing any reel, compare its frames side by side with `midnight-rooftop/midnight-rooftop.mp4` and `after-the-noise/after-the-noise.mp4`. If it looks less real or moves less smoothly, fix it first. Don't show it.
 
 - Realistic light, glass, metal and water (Blender Cycles), with real depth of field and motion blur.
 - The real house, modelled from its photos, plus the real photos.
 - One continuous camera journey, where each scene flows into the next.
+- One wow moment where an object physically becomes the next scene, with no cut (the sound wave flattens into the sea horizon).
 - Plain words a guest would say, and sound on every visible event.
 - Allow about 2 hours to build. If a deadline is too tight for that, tell the user instead of lowering the quality.
 
@@ -52,6 +54,7 @@ Liked or approved:
 
 - **string-lights** (11 Dec): **the motion benchmark.** The user: "i really like this smooth 3D animations and motion of this reel... follow for future." See "Motion standard" below.
 - **midnight-rooftop** (26 Dec): **the new quality bar** ("wowwww, just wowww"). Path-traced in Blender Cycles, not Three.js: glass bulb, the real terrace modelled in 3D, chrome countdown from the sea, 2026 to 2027 in sparks, ripple into the terrace photo.
+- **after-the-noise** (29 Dec): **second benchmark.** Neon tubes driven by real party audio settle into the horizon, sunrise at Rock Beach, house and tub photos, filter coffee on the 3D terrace.
 - **ocean-rise** (14 Dec) was rejected as "AI slop": wordplay script, Three.js water, plain house model. Never posted.
 
 ## Blender method (default for 3D hero shots since midnight-rooftop)
@@ -61,6 +64,8 @@ Liked or approved:
 - Full render on this 8 GB Mac: 75%, 36 samples, `PD=0 DG=0`, batches of about 60 frames, about 10 s a frame.
 - Chrome needs something bright behind the camera to reflect. Keep spark and firework brightness low or they go white.
 - Encode JPG frames with `scale=in_range=full:out_range=tv`, or blacks turn grey.
+- Sea, foam, boulders, neon and coffee: `after-the-noise/blender/` (`wave.py`, `ocean.py`, `cup.py`, `post.py` with haze, steam and parallax). Saturated neon needs the Standard view transform; sunrises need AgX.
+- Text over a bright sky needs a full-width gradient from the top, never an oval shade.
 - Before building, ask about anything in the brief that clashes with the facts, and whether the dates are still free.
 
 Rejected or weak:
@@ -108,6 +113,7 @@ When the house appears in 3D, match the real front and rooms:
 | 10 Dec | exploded-floors | exploded house model | "4 levels, 1 bathtub" | am_michael | product plucks |
 | 11 Dec | string-lights | bulbs on a wire spell ROOFTOP NIGHTS | "9 PM in Pondy..." (accusing question) | af_heart | French nu-disco, muffled then drop |
 | 26 Dec | midnight-rooftop | bulb to rooftop to sea, chrome countdown | "Before the clock strikes 12..." | bf_isabella | piano and strings, swell at 2027 |
+| 29 Dec | after-the-noise | neon sound wave becomes the sunrise horizon, terrace coffee | "December was loud." (contrast) | bf_emma | EDM noise, then solo nylon guitar |
 
 Banned openers: "Stop...". "Don't..." has been used twice, so rest it. The "autos" angle (wasting time in autos) has been used, so pick a new stake.
 

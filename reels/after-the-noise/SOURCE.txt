@@ -1,0 +1,6 @@
+"After the Noise", January/February reel, built 29 Dec 2026 (user's shot-by-shot brief)
+User's answers: post 1 or 2 Jan so "the fireworks are done" is true; no real beach/coffee footage, so 3D plus real photos; Jan and Feb mostly open ("Book Jan & Feb direct" is fine).
+3D: Blender Cycles. blender/wave.py = neon tubes at the camera's eye height, driven by the party audio (noise.py -> bands.npy), flatten into the horizon, sunrise, Rock Beach boulders. blender/cup.py = filter coffee on the modelled terrace (reuses midnight-rooftop/blender/roof.py). post.py = glitch, haze, steam, photo parallax, ripples.
+Real photos: house front, Horizon Suite tub. No book/slippers or bougainvillea street (no photos). The sea is only shown as Rock Beach, never as a view from the house.
+Voice bf_emma 0.90. Music MusicGen nylon guitar. Party noise MusicGen EDM + layered Kokoro crowd voices. Sea and small sounds synthesised in sfx.py.
+Caption: user's words, hashtags cut from 9 to the usual 5.
