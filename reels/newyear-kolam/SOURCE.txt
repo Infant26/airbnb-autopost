@@ -1,0 +1,6 @@
+"Thank You, 2026", New Year greeting reel, built 31 Dec 2026 to 1 Jan 2027 (user's brief, new look agreed)
+User's answers: New Year kolam instead of repeating midnight-rooftop's countdown/sparks/fireworks; post when ready after midnight; 2026 was their first year hosting.
+3D: Blender Cycles, blender/kolam.py (powder grains, brass lamps, marigolds, doorstep); post.py (grade, flame colour, photos, crossfades). No voiceover (none in the brief).
+Real photos: 2nd floor hall, evening terrace (sea strip cropped out), master bedroom, rooftop sunset. No real sea/beach photos exist. Logo: thecoastalcalm.com favicon.
+Music MusicGen santoor + acoustic guitar + strings. Sounds synthesised in sfx.py.
+Caption: "sunsets by the sea" changed to "sunrises" (coast faces east); hashtags 8 to 5; WhatsApp added.

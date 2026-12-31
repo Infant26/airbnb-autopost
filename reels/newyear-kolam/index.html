@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"><title>Thank You, 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: 'EB Garamond'; }
+      #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .t { position: absolute; left: 80px; right: 80px; text-align: center; color: #fff6e6; line-height: 1.1; opacity: 0; text-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 4px 40px rgba(0,0,0,0.65); }
+      .i { font-style: italic; font-weight: 500; }
+      .g { color: #ffd08a; }
+      .n { top: 330px; font-size: 380px; font-weight: 500; line-height: 1; color: #ffd792; text-shadow: 0 0 18px rgba(255,176,70,0.75), 0 0 70px rgba(255,140,40,0.55), 0 0 160px rgba(255,120,30,0.4); }
+      .o { font-family: Outfit; font-weight: 500; }
+      #band { position: absolute; left: 0; right: 0; top: 0; height: 1920px; opacity: 0; background: linear-gradient(to bottom, rgba(18,9,3,0.10) 0%, rgba(18,9,3,0.62) 34%, rgba(18,9,3,0.62) 58%, rgba(18,9,3,0.12) 88%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+      <video id="film" class="clip" data-start="0" data-duration="16" data-track-index="0" src="assets/film.mp4" muted playsinline></video>
+      <div id="t0" class="t i" style="top: 236px; font-size: 76px; opacity: 1">Thank you, 2026</div>
+      <div id="n3" class="t n">3</div><div id="n2" class="t n">2</div><div id="n1" class="t n">1</div>
+      <div id="band"></div>
+      <div id="l1" class="t i" style="top: 800px; font-size: 128px">Our first year.</div>
+      <div id="l2" class="t i" style="top: 740px; font-size: 104px">Every guest<br>who made this house<br>a home.</div>
+      <div id="l3" class="t i" style="top: 780px; font-size: 104px">Thank you for<br>being part of it ❤️</div>
+      <div id="e1" class="t" style="top: 476px; font-size: 124px; font-weight: 500; line-height: 1.02">Happy New Year<br><span class="g" style="font-size: 146px">2027</span></div>
+      <div id="e2" class="t i" style="top: 768px; font-size: 58px">With love, from The Coastal Calm 🌊</div>
+      <img id="lg" src="assets/logo.svg" alt="The Coastal Calm" style="position: absolute; left: 494px; top: 856px; width: 92px; height: 92px; opacity: 0">
+      <div id="e3" class="t o" style="top: 966px; font-size: 40px">thecoastalcalm.com</div>
+      <audio id="bgm" class="clip" data-start="0" data-duration="16" src="assets/bgm/track.wav" data-volume="0.8" data-track-index="5"></audio>
+      <audio id="ev" class="clip" data-start="0" data-duration="16" src="assets/sfx/events.wav" data-volume="0.8" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const on = (el, t, d = 0.6, y = 22) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'power2.out', immediateRender: false }, t);
+      const off = (el, t, d = 0.3) => tl.to(el, { opacity: 0, duration: d, ease: 'power1.in' }, t - d);
+      [['#n3', 0.12, 0.98], ['#n2', 1.02, 1.88], ['#n1', 1.92, 2.78]].forEach(([el, a, b]) => {
+        tl.fromTo(el, { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.34, ease: 'back.out(1.7)', immediateRender: false }, a);
+        tl.to(el, { scale: 1.05, duration: b - a - 0.34, ease: 'none' }, a + 0.34); tl.to(el, { opacity: 0, duration: 0.2, ease: 'power1.in' }, b - 0.2);
+      });
+      off('#t0', 2.8);
+      tl.fromTo('#band', { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 6.2); off('#band', 12.15, 0.4);
+      on('#l1', 6.25, 0.4); off('#l1', 7.58, 0.22);
+      on('#l2', 7.6, 0.4); off('#l2', 9.85, 0.25);
+      on('#l3', 9.87, 0.4); off('#l3', 12.1, 0.3);
+      on('#e1', 12.2, 0.6); on('#e2', 12.7, 0.6); on('#lg', 13.2, 0.7, 12); on('#e3', 13.4, 0.6);
+      window.__timelines = window.__timelines || {}; window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>
